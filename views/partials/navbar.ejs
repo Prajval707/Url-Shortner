@@ -1,0 +1,95 @@
+<style>
+/* ===== NAVBAR STYLES ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: #0f172a;
+  color: white;
+}
+
+/* Links */
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+/* Brand */
+.brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Right side container */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Button style */
+.btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #38bdf8;
+  color: black;
+  transition: all 0.25s ease;
+}
+
+/* Button hover */
+.btn:hover {
+  background: #0ea5e9;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+}
+
+/* Logout button */
+.logout {
+  background: #ef4444;
+  color: white;
+}
+
+.logout:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Brand hover */
+.brand:hover {
+  opacity: 0.85;
+}
+
+/* Welcome text */
+.welcome {
+  margin-right: 10px;
+  opacity: 0.9;
+}
+</style>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="/" class="brand">🔗 ShortURL</a>
+  </div>
+
+  <div class="nav-right">
+    
+
+    <% if (!user) { %>
+      <a href="/login" class="btn">Login</a>
+      <a href="/signup" class="btn">Signup</a>
+    <% } else { %>
+      <a href="/" class="btn">Home</a>
+      <a href="/dashboard" class="btn">Dashboard</a>
+
+      <% if (user.role === "ADMIN") { %>
+        <a href="/admin/urls" class="btn">View All</a>
+      <% } %>
+
+      <a href="/logout" class="btn logout">Logout</a>
+    <% } %>
+  </div>
+</nav>

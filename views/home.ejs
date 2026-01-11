@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short URL</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8fafc;
+    }
+
+    .container {
+      width: 85%;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    /* ===== FORM ===== */
+    .url-form {
+      margin-top: 20px;
+    }
+
+    .url-form input {
+      width: 60%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .url-form button {
+      padding: 14px 22px;
+      margin-left: 10px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .url-form button:hover {
+      background: #16a34a;
+    }
+
+    /* ===== GENERATED URL ===== */
+    .generated {
+      background: #e0f2fe;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .generated a {
+      color: #0369a1;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    /* ===== TABLE ===== */
+    table {
+      width: 100%;
+      margin-top: 40px;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    thead {
+      background: #0f172a;
+      color: white;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+
+    td a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <%- include('./partials/navbar') %>
+
+  <div class="container">
+
+    <!-- GENERATED SHORT URL (SAFE CHECK) -->
+    <% if (locals.id) { %>
+      <div class="generated">
+        URL Generated :
+        <a href="http://localhost:8001/<%= locals.id %>" target="_blank">
+          http://localhost:8001/<%= locals.id %>
+        </a>
+      </div>
+    <% } %>
+
+    <h1>URL SHORTENER</h1>
+
+    <!-- URL FORM -->
+    <form method="POST" action="/url" class="url-form">
+      <input
+        type="text"
+        name="redirectURL"
+        placeholder="https://example.com"
+        required
+      />
+      <button type="submit">Generate</button>
+    </form>
+
+    <!-- URL TABLE -->
+    <% if (locals.urls && urls.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Short URL</th>
+            <th>Original URL</th>
+            <th>Clicks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% urls.forEach((url, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td>
+                <a href="http://localhost:8001/<%= url.shortId %>" target="_blank">
+                  /<%= url.shortId %>
+                </a>
+              </td>
+              <td><%= url.redirectURL %></td>
+              <td><%= url.visitHistory.length %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+
+  </div>
+
+</body>
+</html>
